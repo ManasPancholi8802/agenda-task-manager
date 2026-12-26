@@ -82,7 +82,10 @@ Then open `http://localhost:5173`.
 
 Made with 💜 by
 
-<img src="assets/signature.svg" alt="Manas Pancholi" width="220">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/signature-white.svg">
+  <img src="assets/signature-black.svg" alt="Manas Pancholi" width="220">
+</picture>
 
 ⭐ Star this repo if you like it
 
