@@ -29,6 +29,10 @@ Agenda is a clean, component-based task manager built with React. Add tasks with
 | 🏷️ | **Categories** | Work, Personal, Study and Others, colour-coded |
 | 📊 | **Live counts** | Total, pending and completed at a glance |
 
+<br><br>
+
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Visit_App-6C55E0?style=for-the-badge&logo=vercel&logoColor=white)](https://agenda-task-manager.vercel.app/)
+
 ## 📸 Screenshots
 
 | Empty dashboard | Add a new task |
