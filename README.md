@@ -80,6 +80,13 @@ Then open `http://localhost:5173`.
 
 <div align="center">
 
-Made with 💜 by **M** · ⭐ Star this repo if you like it
+Made with 💜 by
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/signature-dark.svg">
+  <img src="assets/signature-light.svg" alt="Manas Pancholi" width="220">
+</picture>
+
+⭐ Star this repo if you like it
 
 </div>
