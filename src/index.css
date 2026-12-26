@@ -1,6 +1,2 @@
 @import "tailwindcss";
-
-#dfvhkjdgbv{
-    background-color: #6b7280c2;
-    color: #a4ffc6;
-}
+@custom-variant dark (&:where(.dark, .dark *));

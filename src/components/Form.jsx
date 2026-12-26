@@ -43,7 +43,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
     <div className="w-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-7 px-6 flex items-center justify-center bg-transparent z-10">
       {/* Modal Card */}
       <section
-        className="w-full max-w-120 bg-white border border-[#ECE8FA] rounded-2xl shadow-[0_20px_44px_rgba(20,23,55,0.14),0_4px_14px_rgba(112,84,232,0.08)] p-7 flex flex-col gap-5"
+        className="w-full max-w-120 bg-white border border-[#ECE8FA] dark:bg-[#1E2030] dark:border-[#2A2B42] rounded-2xl shadow-[0_20px_44px_rgba(20,23,55,0.14),0_4px_14px_rgba(112,84,232,0.08)] p-7 flex flex-col gap-5"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modalTitle"
@@ -70,7 +70,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
             )}
 
             <h2
-              className="text-2xl font-bold text-[#141737] tracking-tight leading-tight"
+              className="text-2xl font-bold text-[#141737] dark:text-white tracking-tight leading-tight"
               id="modalTitle"
             >
               {isEditing ? "Update Task" : "Add New Task"}
@@ -81,7 +81,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
           <button
             onClick={() => setFormDisplay((prev) => !prev)}
             type="button"
-            className="w-8 h-8 rounded-lg text-[#4C506B] flex items-center justify-center hover:bg-[#F3F0FD] hover:text-[#141737] transition-colors"
+            className="w-8 h-8 rounded-lg text-[#4C506B] dark:text-[#9CA0B8] dark:hover:bg-[#2A2B42] flex items-center justify-center hover:bg-[#F3F0FD] hover:text-[#141737] transition-colors"
             aria-label="Close modal"
           >
             <svg
@@ -108,7 +108,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
           <div className="flex flex-col gap-1.75">
             <label
               htmlFor="taskTitle"
-              className="text-[13.5px] font-semibold text-[#141737] flex items-center gap-0.75"
+              className="text-[13.5px] font-semibold text-[#141737] dark:text-white flex items-center gap-0.75"
             >
               Task Title
               <span className="text-[#EF4444]">*</span>
@@ -125,7 +125,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
               type="text"
               id="taskTitle"
               placeholder="e.g. Plan weekend trip"
-              className="w-full h-11 px-3.5 rounded-[10px] border-[1.5px] border-[#F3B4B4] bg-white text-sm text-[#141737] placeholder:text-[#8B8EA8] outline-none focus:border-[#7054E8] focus:ring-[3px] focus:ring-[#7054E8]/15 transition-all"
+              className="w-full h-11 px-3.5 rounded-[10px] border-[1.5px] border-[#F3B4B4] bg-white dark:bg-[#161725] dark:border-[#34364F] dark:text-white text-sm text-[#141737] placeholder:text-[#8B8EA8] outline-none focus:border-[#7054E8] focus:ring-[3px] focus:ring-[#7054E8]/15 transition-all"
             />
           </div>
 
@@ -133,7 +133,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
           <div className="flex flex-col gap-1.75">
             <label
               htmlFor="taskDescription"
-              className="text-[13.5px] font-semibold text-[#141737]"
+              className="text-[13.5px] font-semibold text-[#141737] dark:text-white"
             >
               Description
               <span className="text-xs font-normal text-[#4C506B] ml-1">
@@ -145,7 +145,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
               {...register("description")}
               id="taskDescription"
               placeholder="Write a short description..."
-              className="w-full min-h-21.5 p-[11px_14px] resize-y rounded-[10px] border-[1.5px] border-[#E2DDF5] bg-white text-sm text-[#141737] placeholder:text-[#8B8EA8] leading-relaxed outline-none focus:border-[#7054E8] focus:ring-[3px] focus:ring-[#7054E8]/15 transition-all"
+              className="w-full min-h-21.5 p-[11px_14px] resize-y rounded-[10px] border-[1.5px] border-[#E2DDF5] bg-white dark:bg-[#161725] dark:border-[#34364F] dark:text-white text-sm text-[#141737] placeholder:text-[#8B8EA8] leading-relaxed outline-none focus:border-[#7054E8] focus:ring-[3px] focus:ring-[#7054E8]/15 transition-all"
             />
           </div>
 
@@ -155,7 +155,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
             <div className="flex flex-col gap-1.75">
               <label
                 htmlFor="dueDate"
-                className="text-[13.5px] font-semibold text-[#141737]"
+                className="text-[13.5px] font-semibold text-[#141737] dark:text-white"
               >
                 Due Date
                 <span className="text-[#EF4444] ml-0.75">*</span>
@@ -182,7 +182,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
                   {...register("dueDate", { required: "Date is required!" })}
                   type="date"
                   id="dueDate"
-                  className="w-full h-11 pl-9.5 pr-3 rounded-[10px] border-[1.5px] border-[#E2DDF5] bg-white text-sm text-[#141737] outline-none focus:border-[#7054E8] focus:ring-[3px] focus:ring-[#7054E8]/15 transition-all cursor-pointer"
+                  className="w-full h-11 pl-9.5 pr-3 rounded-[10px] border-[1.5px] border-[#E2DDF5] bg-white dark:bg-[#161725] dark:border-[#34364F] dark:text-white text-sm text-[#141737] outline-none focus:border-[#7054E8] focus:ring-[3px] focus:ring-[#7054E8]/15 transition-all cursor-pointer"
                 />
               </div>
             </div>
@@ -191,7 +191,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
             <div className="flex flex-col gap-1.75">
               <label
                 htmlFor="taskCategory"
-                className="text-[13.5px] font-semibold text-[#141737]"
+                className="text-[13.5px] font-semibold text-[#141737] dark:text-white"
               >
                 Category
               </label>
@@ -204,7 +204,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
                   {...register("category")}
                   id="taskCategory"
                   defaultValue="Work"
-                  className="appearance-none w-full h-11 pl-8 pr-8.5 rounded-[10px] border-[1.5px] border-[#E2DDF5] bg-white text-sm font-medium text-[#141737] outline-none focus:border-[#7054E8] focus:ring-[3px] focus:ring-[#7054E8]/15 transition-all cursor-pointer"
+                  className="appearance-none w-full h-11 pl-8 pr-8.5 rounded-[10px] border-[1.5px] border-[#E2DDF5] bg-white dark:bg-[#161725] dark:border-[#34364F] dark:text-white text-sm font-medium text-[#141737] outline-none focus:border-[#7054E8] focus:ring-[3px] focus:ring-[#7054E8]/15 transition-all cursor-pointer"
                 >
                   <option value="Work">Work</option>
                   <option value="Personal">Personal</option>
@@ -231,7 +231,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
           {/* 4. Validation Error */}
           {(errors.taskTitle || errors.dueDate) && (
             <div
-              className="flex items-center gap-2 px-3 py-2.25 rounded-[10px] bg-[#FEF2F2] text-[#DC2626] text-[13px] font-medium leading-snug"
+              className="flex items-center gap-2 px-3 py-2.25 rounded-[10px] bg-[#FEF2F2] text-[#DC2626] dark:bg-[#3A1F2B] dark:text-[#FCA5A5] text-[13px] font-medium leading-snug"
               role="alert"
             >
               <svg
@@ -264,7 +264,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
             <button
               onClick={() => setFormDisplay((prev) => !prev)}
               type="button"
-              className="h-10.5 px-4.5 rounded-[10px] bg-[#F3F0FD] text-[#141737] text-sm font-semibold hover:bg-[#E7E1FB] active:scale-[0.98] transition-all"
+              className="h-10.5 px-4.5 rounded-[10px] bg-[#F3F0FD] text-[#141737] dark:bg-[#2A2B42] dark:text-white dark:hover:bg-[#34364F] text-sm font-semibold hover:bg-[#E7E1FB] active:scale-[0.98] transition-all"
             >
               Cancel
             </button>

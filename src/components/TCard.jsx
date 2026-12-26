@@ -17,12 +17,14 @@ const TCard = ({
   };
 
   return (
-    <div className="w-full  mx-auto px-8 py-3 flex flex-col gap-2 bg-[#F9F8FE]">
+    <div className="w-full  mx-auto px-8 py-3 flex flex-col gap-2 bg-[#F9F8FE] dark:bg-[#10111A]">
       {/* Task Card */}
       <article
         className={`w-full ${
-          task.completed ? "bg-gray-100" : "bg-white"
-        } border border-[#E8E4F8] rounded-xl shadow-[0_2px_8px_rgba(20,22,61,0.03)] px-5.5 py-4 flex items-center justify-between gap-4 transition-all duration-200 hover:border-[#CFC6F2] hover:shadow-[0_6px_18px_rgba(108,85,224,0.11)]`}
+          task.completed
+            ? "bg-gray-100 dark:bg-[#1A1C2A]"
+            : "bg-white dark:bg-[#1E2030]"
+        } border border-[#E8E4F8] dark:border-[#2A2B42] rounded-xl shadow-[0_2px_8px_rgba(20,22,61,0.03)] px-5.5 py-4 flex items-center justify-between gap-4 transition-all duration-200 hover:border-[#CFC6F2] hover:shadow-[0_6px_18px_rgba(108,85,224,0.11)]`}
       >
         {/* Left Section */}
         <div className="flex items-start gap-3.5 min-w-0 flex-1">
@@ -34,7 +36,7 @@ const TCard = ({
             className={`w-5 h-5 mt-0.5 rounded-md border-[1.8px] flex items-center justify-center shrink-0 cursor-pointer transition-all duration-200 ${
               task.completed
                 ? "bg-green-500 border-green-500"
-                : "bg-white border-[#C9C3E6] hover:border-[#6C55E0]"
+                : "bg-white border-[#C9C3E6] hover:border-[#6C55E0] dark:bg-[#25273A] dark:border-[#3A3C58]"
             }`}
           >
             {task.completed && (
@@ -57,7 +59,9 @@ const TCard = ({
           <div className="flex flex-col items-start gap-1.5 min-w-0">
             <span
               className={`text-[15px] font-medium text-[#14163D] leading-[1.35] ${
-                task.completed ? "line-through text-gray-400" : "text-[#14163D]"
+                task.completed
+                  ? "line-through text-gray-400 dark:text-gray-500"
+                  : "text-[#14163D] dark:text-white"
               }`}
             >
               {task.taskTitle}
@@ -77,7 +81,7 @@ const TCard = ({
         {/* Right Section */}
         <div className="flex items-center gap-5 shrink-0">
           {/* Due Date */}
-          <span className="inline-flex items-center gap-1.5 text-[13.5px] font-normal text-[#6B6E85] whitespace-nowrap">
+          <span className="inline-flex items-center gap-1.5 text-[13.5px] font-normal text-[#6B6E85] dark:text-[#9CA0B8] whitespace-nowrap">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -109,7 +113,7 @@ const TCard = ({
               type="button"
               aria-label="Edit Finish React project"
               title="Edit task"
-              className="w-8 h-8 rounded-lg border-none bg-transparent flex items-center justify-center cursor-pointer text-[#6B6E85] transition-all duration-150 hover:bg-[#F2EFFD] hover:text-[#6C55E0] active:scale-90"
+              className="w-8 h-8 rounded-lg border-none bg-transparent flex items-center justify-center cursor-pointer text-[#6B6E85] dark:text-[#9CA0B8] transition-all duration-150 hover:bg-[#F2EFFD] dark:hover:bg-[#2A2250] hover:text-[#6C55E0] active:scale-90"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -131,7 +135,7 @@ const TCard = ({
               type="button"
               aria-label="Delete Finish React project"
               title="Delete task"
-              className="w-8 h-8 rounded-lg border-none bg-transparent flex items-center justify-center cursor-pointer text-[#EF4444] transition-all duration-150 hover:bg-[#FEF2F2] hover:text-[#DC2626] active:scale-90"
+              className="w-8 h-8 rounded-lg border-none bg-transparent flex items-center justify-center cursor-pointer text-[#EF4444] transition-all duration-150 hover:bg-[#FEF2F2] dark:hover:bg-[#3A1F2B] hover:text-[#DC2626] active:scale-90"
             >
               <svg
                 viewBox="0 0 24 24"
