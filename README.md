@@ -73,7 +73,6 @@ Then open `http://localhost:5173`.
 
 ## 🛣️ Roadmap
 
-- [ ] Dark mode
 - [ ] Responsive mobile layout
 - [ ] Due-date reminders
 
