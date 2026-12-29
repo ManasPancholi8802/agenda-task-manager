@@ -1,14 +1,9 @@
-import React from "react";
+import React, { useContext } from "react";
+import { MyAgenda } from "../context/MyContext";
 
-const TCard = ({
-  task,
-  setFormDisplay,
-  setIsEditing,
-  setSelectedTask,
-  deleteTask,
-  ind,
-  toggleTaskStatus,
-}) => {
+const TCard = ({ ind, task, deleteTask, toggleTaskStatus }) => {
+  let { setFormDisplay, setIsEditing, setSelectedTask } = useContext(MyAgenda);
+
   const categoryColors = {
     Work: "bg-[#2563eb] text-white",
     Personal: "bg-[#ec4899] text-white",

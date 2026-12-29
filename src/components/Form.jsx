@@ -1,7 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useForm } from "react-hook-form";
+import { MyAgenda } from "../context/MyContext";
 
-const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
+const Form = () => {
+  let { setFormDisplay, tasks, setTasks, isEditing, selectedTask } =
+    useContext(MyAgenda);
+
   let {
     register,
     handleSubmit,
@@ -31,7 +35,7 @@ const Form = ({ setFormDisplay, tasks, setTasks, isEditing, selectedTask }) => {
       localStorage.setItem("tasks", JSON.stringify(updatedTask));
     } else {
       // Add new Task
-      let arr = [...tasks, {...data, completed: false}];
+      let arr = [...tasks, { ...data, completed: false }];
       setTasks(arr);
       localStorage.setItem("tasks", JSON.stringify(arr));
     }

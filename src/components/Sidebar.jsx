@@ -1,6 +1,10 @@
-import React from "react";
+import React, { useContext } from "react";
+import { MyAgenda } from "../context/MyContext";
 
-const Sidebar = ({ tasks, filter, setFilter, setCategory, category }) => {
+const Sidebar = () => {
+
+  let {tasks, filter, setFilter, setCategory, category} = useContext(MyAgenda);
+
   const pending = tasks.filter((task) => task.completed === false).length;
   const completed = tasks.filter((task) => task.completed === true).length;
 

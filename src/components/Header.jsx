@@ -1,6 +1,9 @@
-import React from "react";
+import React, { useContext } from "react";
+import { MyAgenda } from "../context/MyContext";
 
-const Header = ({ setFormDisplay, setIsEditing, toggleTheme }) => {
+const Header = ({ toggleTheme }) => {
+  let { setFormDisplay, setIsEditing } = useContext(MyAgenda);
+
   return (
     <header className="w-full bg-white dark:bg-[#161725] border-b border-[#EFECFA] dark:border-[#2A2B42] px-8 py-6 flex items-center justify-between gap-6">
       {/* Left Section */}

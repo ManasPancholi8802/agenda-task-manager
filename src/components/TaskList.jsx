@@ -1,6 +1,9 @@
-import React from "react";
+import React, { useContext } from "react";
+import { MyAgenda } from "../context/MyContext";
 
-const TaskList = ({ tasks, search, setSearch, filter, setFilter }) => {
+const TaskList = () => {
+  let { tasks, search, setSearch, filter, setFilter } = useContext(MyAgenda);
+
   const pending = tasks.filter((task) => task.completed === false).length;
   const completed = tasks.filter((task) => task.completed === true).length;
 

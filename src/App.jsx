@@ -1,31 +1,14 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import TaskList from "./components/TaskList";
 import TCard from "./components/TCard";
 import Form from "./components/Form";
+import { MyAgenda } from "./context/MyContext";
 
 const App = () => {
-  // Form Toggle
-  const [formDisplay, setFormDisplay] = useState(false);
-  // Create / Update Task Form Toggling
-  const [isEditing, setIsEditing] = useState(false);
-  // Task Storage Array
-  const [tasks, setTasks] = useState(() => {
-    return JSON.parse(localStorage.getItem("tasks")) || [];
-  });
-  // Currently selected Task (on Click)
-  const [selectedTask, setSelectedTask] = useState(null);
-  // Theme Toggle
-  const [isDark, setIsDark] = useState(() => {
-    return JSON.parse(localStorage.getItem("isDark")) || false;
-  });
-  // Search Functionality
-  const [search, setSearch] = useState("");
-  // Completion Status Filtration
-  const [filter, setFilter] = useState("all");
-  // Category Filtration
-  const [category, setCategory] = useState("all");
+  let { tasks, setTasks, isDark, setIsDark, filter, category, formDisplay, search } =
+    useContext(MyAgenda);
 
   // Search Function
   const matchesSearch = (task) => {
@@ -67,45 +50,18 @@ const App = () => {
     localStorage.setItem("tasks", JSON.stringify(updatedTasks));
   };
 
-  console.log(tasks);
-
   return (
     <div
       className={`flex h-screen ${isDark ? "dark scheme-dark text-[#F1F1F8]" : ""}`}
     >
-      <Sidebar
-        tasks={tasks}
-        filter={filter}
-        setFilter={setFilter}
-        setCategory={setCategory}
-        category={category}
-      />
+      <Sidebar />
 
       <main className="w-screen relative overflow-y-auto dark:bg-[#10111A]">
-        <Header
-          setFormDisplay={setFormDisplay}
-          setIsEditing={setIsEditing}
-          toggleTheme={toggleTheme}
-        />
+        <Header toggleTheme={toggleTheme}/>
 
-        {formDisplay ? (
-          <Form
-            setFormDisplay={setFormDisplay}
-            tasks={tasks}
-            setTasks={setTasks}
-            isEditing={isEditing}
-            setIsEditing={setIsEditing}
-            selectedTask={selectedTask}
-          />
-        ) : null}
+        {formDisplay ? <Form /> : null}
 
-        <TaskList
-          tasks={tasks}
-          search={search}
-          setSearch={setSearch}
-          filter={filter}
-          setFilter={setFilter}
-        />
+        <TaskList />
 
         {tasks.length > 0 && !tasks.some(matchesSearch) && (
           <p className="px-8 py-3 text-center bg-[#F9F8FE] dark:bg-[#10111A]">
@@ -119,12 +75,9 @@ const App = () => {
 
             return (
               <TCard
-                ind={index}
                 key={index}
+                ind={index}
                 task={elem}
-                setFormDisplay={setFormDisplay}
-                setIsEditing={setIsEditing}
-                setSelectedTask={setSelectedTask}
                 deleteTask={deleteTask}
                 toggleTaskStatus={toggleTaskStatus}
               />
